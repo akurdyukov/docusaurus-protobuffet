@@ -19,7 +19,7 @@ See [Docusaurus docs](https://docusaurus.io/docs/installation#scaffold-project-w
 
 This package scaffolds a new Docusaurus project with the `@akurdyukov/docusaurus-protobuffet` preset pre-configured. If you already have an existing Docusaurus project, use [`@akurdyukov/docusaurus-protobuffet`](https://github.com/akurdyukov/docusaurus-protobuffet/tree/master/packages/docusaurus-protobuffet#installation) directly instead.
 
-**Requirements:** Node.js 18+, npm 9+
+**Requirements:** Node.js 20.12+, npm 9+
 
 ### Registry Setup
 

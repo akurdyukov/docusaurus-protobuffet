@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import fs from 'fs';
-import chalk from 'chalk';
+import { styleText } from 'node:util';
 import path from 'path';
 import { execSync } from 'child_process';
 
@@ -10,25 +10,25 @@ const DEFAULT_TEMPLATE = 'classic';
 export default async function init(
   siteName: string,
 ) {
-  console.log(chalk.cyan('Triggering Docusaurus project creation.'));
+  console.log(styleText('cyan', 'Triggering Docusaurus project creation.'));
 
   try {
     execSync(`npx create-docusaurus@latest ${siteName} ${DEFAULT_TEMPLATE} --package-manager npm`, { stdio: 'inherit' });
   } catch (err) {
-    console.log(chalk.red('Generation of base template from create-docusaurus failed.'));
+    console.log(styleText('red', 'Generation of base template from create-docusaurus failed.'));
     throw err;
   }
 
-  console.log(chalk.cyan('Installing @akurdyukov/docusaurus-protobuffet with recommended plugins.'));
+  console.log(styleText('cyan', 'Installing @akurdyukov/docusaurus-protobuffet with recommended plugins.'));
 
   try {
-    execSync(`cd ${siteName} && npm install --save @akurdyukov/docusaurus-protobuffet @easyops-cn/docusaurus-search-local@^0.54.0`, { stdio: 'inherit' });
+    execSync(`cd ${siteName} && npm install --save @akurdyukov/docusaurus-protobuffet @easyops-cn/docusaurus-search-local@^0.55.3`, { stdio: 'inherit' });
   } catch (err) {
-    console.log(chalk.red('Installation of Protobuffet preset failed.'));
+    console.log(styleText('red', 'Installation of Protobuffet preset failed.'));
     throw err;
   }
 
-  console.log(chalk.cyan('Initializing @akurdyukov/docusaurus-protobuffet with default options and sample fixtures.'))
+  console.log(styleText('cyan', 'Initializing @akurdyukov/docusaurus-protobuffet with default options and sample fixtures.'))
 
   fs.mkdirSync(`${siteName}/protodocs`);
   fs.mkdirSync(`${siteName}/fixtures`);
@@ -59,23 +59,23 @@ export default async function init(
   fs.copyFileSync(path.resolve(__dirname, 'templates/logo.png'), `${siteName}/static/img/logo.png`);
   fs.copyFileSync(path.resolve(__dirname, 'templates/favicon.ico'), `${siteName}/static/img/favicon.ico`);
 
-  console.log(chalk.cyan('Generating proto JSON descriptor from proto sources.'));
+  console.log(styleText('cyan', 'Generating proto JSON descriptor from proto sources.'));
 
   try {
     execSync(`cd ${siteName} && npm run generate-proto-json`, { stdio: 'inherit' });
   } catch (err) {
-    console.log(chalk.red('Generation of proto JSON descriptor failed. Is Docker running?'));
+    console.log(styleText('red', 'Generation of proto JSON descriptor failed. Is Docker running?'));
     throw err;
   }
 
-  console.log(chalk.cyan('Generating Proto doc files for sample fixtures.'));
+  console.log(styleText('cyan', 'Generating Proto doc files for sample fixtures.'));
 
   try {
     execSync(`cd ${siteName} && npx docusaurus generate-proto-docs`, { stdio: 'inherit' });
   } catch (err) {
-    console.log(chalk.red('Generation of Proto docs failed.'));
+    console.log(styleText('red', 'Generation of Proto docs failed.'));
     throw err;
   }
 
-  console.log(chalk.green('Successful setup of Docusaurus site with Protobuffet preset! Try it out with `npm run start` in the site directory.'));
+  console.log(styleText('green', 'Successful setup of Docusaurus site with Protobuffet preset! Try it out with `npm run start` in the site directory.'));
 }
