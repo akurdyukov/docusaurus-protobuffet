@@ -1,6 +1,6 @@
 {
   "name": "@akurdyukov/docusaurus-protobuffet-init",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Create Docusaurus projects with Protobuffet preset enabled",
   "author": "Anthony Bobsin <bobsinj@gmail.com>",
   "license": "ISC",
