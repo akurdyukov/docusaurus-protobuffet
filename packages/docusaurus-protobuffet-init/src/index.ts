@@ -13,7 +13,7 @@ export default async function init(
   console.log(styleText('cyan', 'Triggering Docusaurus project creation.'));
 
   try {
-    execSync(`npx create-docusaurus@latest ${siteName} ${DEFAULT_TEMPLATE} --package-manager npm`, { stdio: 'inherit' });
+    execSync(`npx create-docusaurus@latest ${siteName} ${DEFAULT_TEMPLATE} --typescript --package-manager npm`, { stdio: 'inherit' });
   } catch (err) {
     console.log(styleText('red', 'Generation of base template from create-docusaurus failed.'));
     throw err;
@@ -46,7 +46,7 @@ export default async function init(
   const pkgJsonPath = `${siteName}/package.json`;
   const pkg = JSON.parse(fs.readFileSync(pkgJsonPath, 'utf-8'));
   pkg.scripts = pkg.scripts || {};
-  pkg.scripts['generate-proto-json'] = "docker run --rm -v $(pwd)/proto:/protos -v $(pwd)/fixtures:/out pseudomuto/protoc-gen-doc --doc_opt=json,proto_workspace.json $(find proto -name '*.proto' | sed 's|^proto/||')";
+  pkg.scripts['generate-proto-json'] = "docker run --rm -v $(pwd)/proto:/protos -v $(pwd)/fixtures:/out docker.io/pseudomuto/protoc-gen-doc --doc_opt=json,proto_workspace.json $(find proto -name '*.proto' | sed 's|^proto/||')";
   fs.writeFileSync(pkgJsonPath, JSON.stringify(pkg, null, 2) + '\n');
 
   // Remove default index page created by create-docusaurus to avoid duplicate route
