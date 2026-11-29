@@ -1,6 +1,6 @@
 {
   "name": "@akurdyukov/docusaurus-protobuffet",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "Protobuf documentation toolset for Docusaurus",
   "repository": {
     "type": "git",
@@ -29,7 +29,7 @@
   "author": "Anthony Bobsin",
   "license": "ISC",
   "dependencies": {
-    "@akurdyukov/docusaurus-protobuffet-plugin": "^1.0.2"
+    "@akurdyukov/docusaurus-protobuffet-plugin": "^1.1.0"
   },
   "devDependencies": {
     "@docusaurus/types": "^3.10.2"
