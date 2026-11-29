@@ -1,6 +1,6 @@
 {
   "name": "@akurdyukov/docusaurus-protobuffet-plugin",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "Protobuf documentation plugin for Docusaurus",
   "author": "Anthony Bobsin",
   "license": "ISC",
