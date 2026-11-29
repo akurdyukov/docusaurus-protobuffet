@@ -22,7 +22,7 @@
     "mdx"
   ],
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.12.0"
   },
   "main": "dist/index.js",
   "bin": "bin/index.js",
@@ -33,16 +33,13 @@
     "copy-template-fixtures": "copyfiles -u 2 \"src/templates/**/*\" dist/templates/"
   },
   "dependencies": {
-    "chalk": "^4.1.0",
-    "commander": "^7.2.0",
-    "shelljs": "^0.8.5"
+    "commander": "^14.0.3"
   },
   "publishConfig": {
     "access": "public"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
-    "@types/shelljs": "^0.8.8",
     "copyfiles": "^2.4.1"
   }
 }

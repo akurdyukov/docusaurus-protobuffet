@@ -4,7 +4,7 @@ This guide covers upgrading from `@akurdyukov/docusaurus-protobuffet` v0.3.x (Do
 
 ## Prerequisites
 
-- **Node.js 18+** (Node.js 20+ recommended)
+- **Node.js 20+** (Node.js 22+ recommended)
 - **npm 9+**
 
 ## Step 1: Update Dependencies
