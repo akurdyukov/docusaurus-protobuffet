@@ -24,14 +24,33 @@ You can view some [generated doc files in the landing page](https://github.com/a
 ### Generating the `fileDescriptorsPath` File
 This project depends on a snapshot of all the files within your Protobuf workspace. **The formatting and generation of this snapshot currently depends on the [`protoc-gen-doc`](https://github.com/pseudomuto/protoc-gen-doc) Protobuf compiler plugin**. `protoc-gen-doc` can generate a JSON representation of your Protobuf files, which we parse to build an enhanced view of your documentation.
 
-To use `protoc-gen-doc` we must install golang and protoc. These are already common dependencies when working with Protobuf files, but I'm happy to investigate alternatives if we decide this is a barrier for users.
+You can run `protoc-gen-doc` with Docker, or install it locally.
+
+#### With Docker
+
+The `pseudomuto/protoc-gen-doc` image bundles `protoc` and the plugin, so you don't need Go or `protoc` installed. Mount your proto directory at `/protos` and the output directory at `/out`, and pass the proto file paths relative to the proto directory:
+
+```sh
+docker run --rm \
+  -v $(pwd)/protos:/protos \
+  -v $(pwd)/fixtures:/out \
+  docker.io/pseudomuto/protoc-gen-doc \
+  --doc_opt=json,proto_workspace.json \
+  $(find protos -name '*.proto' | sed 's|^protos/||')
+```
+
+The fully-qualified `docker.io/` image name also works with Podman's Docker emulation, which rejects short image names when it can't prompt.
+
+#### With a local install
+
+This needs Go and `protoc`, which are common dependencies when working with Protobuf files.
 
 ```sh
 # install protoc. change for your OS as necessary.
 brew install protobuf
 
 # install protoc-gen-doc. this depends on golang.
-go get -u github.com/pseudomuto/protoc-gen-doc/cmd/protoc-gen-doc
+go install github.com/pseudomuto/protoc-gen-doc/cmd/protoc-gen-doc@latest
 
 # use protoc to generate the JSON representation of your Protobuf workspace.
 protoc --doc_out=./fixtures --doc_opt=json,proto_workspace.json --proto_path=protos protos/**/*.proto
